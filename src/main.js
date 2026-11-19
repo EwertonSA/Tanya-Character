@@ -3,13 +3,10 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js'
-import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js'
 import { Walk } from './Movements/Walk';
-import { If } from 'three/tsl';
 import { idle } from './Movements/Idle';
 import { Jump } from './Movements/Jump';
 import { Somer } from './Movements/Jump/Somer';
-import { guard } from './Movements/Fight/Guard';
 import { Fight } from './Movements/Fight';
 import { Punch } from './Movements/Fight/Punch';
 import { Shoot } from './Movements/Fight/Shoot';
@@ -67,9 +64,9 @@ ground.receiveShadow=false
 /*****WALL */
 const groundSize = 500
 const wallHeight = 40       
-
+const ASSETS_URL='https://dnhwowzyjrxsprknofhu.supabase.co/storage/v1/object/public/Tanya-Movements'
 const wallTexture = await new THREE.TextureLoader().loadAsync(
-    './assets/marble_rock_03_diff_1k.jpg'
+  `${ASSETS_URL}/assets/marble_rock_03_diff_1k.jpg`
 )
 wallTexture.colorSpace = THREE.SRGBColorSpace
 wallTexture.wrapS = THREE.RepeatWrapping
@@ -122,7 +119,7 @@ const gltfLoader= new GLTFLoader()
 gltfLoader.setDRACOLoader(dracoLoader)
 
 const texture=await new THREE.TextureLoader().loadAsync(
-'./assets/aerial_beach_01_diff_1k.jpg'
+`${ASSETS_URL}/assets/aerial_beach_01_diff_1k.jpg`
 )
 texture.colorSpace=THREE.SRGBColorSpace
 const ground=new THREE.Mesh(
@@ -134,7 +131,7 @@ map:texture
 ground.rotation.x=-Math.PI/2
 scene.add(ground)
 
-gltfLoader.load('./assets/coco.glb', (gltf) => {
+gltfLoader.load(`${ASSETS_URL}/assets/coco.glb`, (gltf) => {
 const originalModel = gltf.scene
 const box = new THREE.Box3().setFromObject(originalModel)
 const size = box.getSize(new THREE.Vector3())
@@ -162,7 +159,7 @@ scene.add(coconutInstance)
 })
 let tanyaModel=null
 gltfLoader.load(
-'./assets/tanya.glb',(gltf)=>{
+`${ASSETS_URL}/assets/tanya.glb`,(gltf)=>{
 tanyaModel=gltf.scene
 const box= new THREE.Box3().setFromObject(tanyaModel)
 const size=box.getSize(new THREE.Vector3())
@@ -264,22 +261,15 @@ Fight(tanyaModel)
 if(keys.KeyI){
 idle(tanyaModel)    
 }
-
 if(keys.KeyT){
-
-    isShooting = true
-    keys.KeyT = false
-
+isShooting = true
+keys.KeyT = false
 }
-
 if(isShooting){
-
-    const finished = Shoot(tanyaModel, keys)
-
-    if(finished){
-        isShooting = false
-    }
-
+const finished = Shoot(tanyaModel, keys)
+if(finished){
+isShooting = false
+}
 }
 if(keys.Space&&atFloor){
 Jump(tanyaModel)    
