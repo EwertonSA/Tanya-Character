@@ -23,8 +23,4 @@ dist-ssr
 *.sln
 *.sw?
 
-/public/assets/alice.glb
-/public/assets/imperial_stormtrooper.glb
-
-/public/Sand
 
